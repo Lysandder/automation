@@ -142,6 +142,7 @@ async def read_chapters_job(any_candies: bool = False):
     else:
         schedule_read(minutes=75, any_candies=any_candies)
         print("Scheduled reading in 75 minutes")
+    await main_job()
 
 
 async def main_module_func():
