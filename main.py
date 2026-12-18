@@ -788,6 +788,37 @@ def read_chapters(sess: requests.Session, any_candies: bool = False):
     }
 
 
+def battle(sess: requests.Session): # very lazy implementation
+    for i in range(30):
+        battle_response = sess.post(
+            url=f"{info.ORIGIN}/battle/fight/start",
+            headers=ajax_headers(referer_url=f"{info.ORIGIN}/battle", origin_url=info.ORIGIN)
+        )
+        print(f"Battle {i + 1} = {battle_response.status_code}")
+        human_delay(10.0, 30.0)
+
+    # claiming daily rewards
+    battle_page = sess.get(url=f"{info.ORIGIN}/battle")
+    soup = BeautifulSoup(battle_page.text, "html.parser")
+    meta_tag = soup.select_one('meta[name="csrf-token"]')
+    content_token = meta_tag["content"] # if meta_tag and meta_tag.has_attr("content") else None
+    quests_div = soup.select_one("div.battle-home__quests")
+    for quest in quests_div.select("article.battle-home__quest"):
+        is_completed = "battle-home__quest--completed" in quest["class"]
+        if is_completed:
+            quest_id = quest["data-daily-quest-id"]
+            claim_battle_reward_response = sess.post(
+                url=f"{info.ORIGIN}/battle/daily-quests/claim",
+                data={
+                    "user_daily_quest_id": quest_id,
+                    "_token": content_token
+                },
+                headers=ajax_headers(referer_url=f"{info.ORIGIN}/battle", origin_url=info.ORIGIN)
+            )
+            print(claim_battle_reward_response.text)
+        human_delay()
+
+
 # def claim_chat_diamond(sess: requests.Session):
 #     print("Claiming chat diamond")
 #

@@ -85,6 +85,9 @@ async def main_job():
     comments_results = await run_main_job_func(main.leave_comments, sess)
     await to_thread(main.human_delay, 12.4, 21.6)
 
+    battle_results = await run_main_job_func(main.battle, sess)
+    await to_thread(main.human_delay, 12.4, 21.6)
+
     try:
         await bot.main_job_message(
             calendar_results=calendar_results,
