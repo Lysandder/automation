@@ -88,16 +88,16 @@ async def main_job():
     battle_results = await run_main_job_func(main.battle, sess)
     await to_thread(main.human_delay, 12.4, 21.6)
 
-    try:
-        await bot.main_job_message(
-            calendar_results=calendar_results,
-            ads_results=ads_results,
-            mine_results=mine_results,
-            comments_results=comments_results,
-            login_results=login_results,
-        )
-    except Exception as e:
-        print(f"Failed main job, {e}")
+    # try:
+    #     await bot.main_job_message(
+    #         calendar_results=calendar_results,
+    #         ads_results=ads_results,
+    #         mine_results=mine_results,
+    #         comments_results=comments_results,
+    #         login_results=login_results,
+    #     )
+    # except Exception as e:
+    #     print(f"Failed main job, {e}")
 
     any_candies = True if comments_results and (comments_results.get("total_candies", 0) > 0) else False
     # any_candies = True
