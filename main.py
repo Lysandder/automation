@@ -13,6 +13,7 @@ import time
 import random
 import re # soup.find for finding patterns in html, re module or regular expressions (regex) for patterns in a string
 import json
+import datetime
 
 
 def human_delay(min_sec: float = 2.0, max_sec: float = 6.0):
@@ -789,6 +790,12 @@ def read_chapters(sess: requests.Session, any_candies: bool = False):
 
 
 def battle(sess: requests.Session): # very lazy implementation
+    now = datetime.datetime.now(datetime.timezone.utc)
+    if now.time() >= datetime.time(3, 00):
+        print("it's past 8:00, skipping battles")
+        return None
+
+
     for i in range(30):
         battle_response = sess.post(
             url=f"{info.ORIGIN}/battle/fight/start",
