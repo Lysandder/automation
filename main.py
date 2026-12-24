@@ -738,7 +738,7 @@ def read_chapters(sess: requests.Session, any_candies: bool = False):
             break
 
         index = postgresql.get_index()
-        link = postgresql.get_chapter_link(index + chapters_read)
+        link = postgresql.get_chapter_link(index)
         current_chapter_page = sess.get(url=link)
         # print(f"LINK {link} STATUS CODE {current_chapter_page.status_code}")
         human_delay(4.3, 8.6)
