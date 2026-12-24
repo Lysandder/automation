@@ -229,10 +229,12 @@ def manage_responses(sess: requests.Session, response: requests.Response, chapte
         return "scroll"
 
     # CANDY
-    elif response_dict.get("type") == "candy":
+    # elif response_dict.get("type") == "candy":
+    else:
         token = response_dict["token"]
         candy_response = sess.post(
-            url=f"{info.ORIGIN}/halloween/takeCandy?r=822",
+            # url=f"{info.ORIGIN}/halloween/takeCandy?r=822",
+            url=f"{info.ORIGIN}/event/candy",
             data={
                 "token": token,
             },
