@@ -137,11 +137,11 @@ async def read_chapters_job(any_candies: bool = False):
         schedule_read(minutes=10, any_candies=any_candies)
         print("Rescheduled reading to 10 minutes later")
         return
-    elif reading_result.get("done"):
-        await to_thread(print, "Got all cards for today")
+    # elif reading_result.get("done"):
+    #     await to_thread(print, "Got all cards for today")
     else:
-        schedule_read(minutes=75, any_candies=any_candies)
-        print("Scheduled reading in 75 minutes")
+        schedule_read(minutes=10, any_candies=any_candies)
+        print("Scheduled reading in 10 minutes")
     await main_job()
 
 
